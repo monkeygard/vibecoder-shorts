@@ -31,4 +31,4 @@ const GOOGLE_FORM_ENTRIES = {
 
 /* 유튜브 채널 주소 (선택). 비워 두면 푸터의 채널 링크가 숨겨집니다.
    예) "https://www.youtube.com/@vibecoder_shorts" */
-const CHANNEL_URL = "";
+const CHANNEL_URL = "https://www.youtube.com/channel/UCKlDpk-ZwzBAuUv5LhpZXcA";
