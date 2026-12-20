@@ -1,0 +1,5 @@
+# 우리는 초보 바이브 코더다 robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://monkeygard.github.io/vibecoder-shorts/sitemap.xml
