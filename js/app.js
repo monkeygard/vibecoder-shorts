@@ -9,7 +9,9 @@
 
   var ENDPOINT = (typeof FORM_ENDPOINT === 'string') ? FORM_ENDPOINT.trim() : '';
   var CHANNEL = (typeof CHANNEL_URL === 'string') ? CHANNEL_URL.trim() : '';
+  var ENTRIES = (typeof GOOGLE_FORM_ENTRIES === 'object' && GOOGLE_FORM_ENTRIES) ? GOOGLE_FORM_ENTRIES : {};
   var IS_DEMO = ENDPOINT === '';
+  var IS_GOOGLE_FORM = /^https?:\/\/docs\.google\.com\/forms\//i.test(ENDPOINT);
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -276,7 +278,43 @@
     if (ok) ok.focus();
   }
 
-  /* ── 실제 엔드포인트로 전송 ── */
+  /* ── Google Forms 전송 (entry.* 파라미터 · no-cors POST) ── */
+  function sendToGoogleForm() {
+    setSending(true);
+    dlgSubmit.disabled = true;
+    dlgSubmit.textContent = '전송 중…';
+    dlgError.textContent = '';
+    dlgError.hidden = true;
+
+    var data = collectPayload();
+    var params = new URLSearchParams();
+    Object.keys(ENTRIES).forEach(function (field) {
+      var entry = ENTRIES[field];
+      if (!entry) return;
+      var value = data[field];
+      if (field === 'consent') value = value ? '동의함' : '';
+      params.append(entry, value == null ? '' : String(value));
+    });
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: params
+    }).then(function () {
+      // no-cors 응답은 opaque 라 내용은 읽을 수 없지만, 네트워크 예외 없이 끝나면 접수된 것으로 봅니다.
+      setSending(false);
+      dlgSubmit.disabled = false;
+      finish(false);
+    }).catch(function () {
+      setSending(false);
+      dlgSubmit.disabled = false;
+      dlgSubmit.textContent = '다시 접수하기';
+      dlgError.textContent = '전송에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+      dlgError.hidden = false;
+    });
+  }
+
+  /* ── 실제 엔드포인트로 전송 (JSON POST) ── */
   function sendToEndpoint() {
     setSending(true);
     dlgSubmit.disabled = true;
@@ -323,7 +361,11 @@
       }, 650);
       return;
     }
-    sendToEndpoint();
+    if (IS_GOOGLE_FORM) {
+      sendToGoogleForm();
+    } else {
+      sendToEndpoint();
+    }
   });
 
   dialog.addEventListener('cancel', function (e) {

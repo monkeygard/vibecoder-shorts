@@ -2,7 +2,7 @@
   "name": "우리는 초보 바이브 코더다",
   "baseUrl": "https://monkeygard.github.io/vibecoder-shorts",
   "email": "star9912285033@gmail.com",
-  "formEndpoint": "",
+  "formEndpoint": "https://docs.google.com/forms/d/e/1FAIpQLSczy5yuD7hrBDMkeVK5rHHPKdwtHA50uP63ifWdSVjngZppGQ/formResponse",
   "channelUrl": "",
   "note": "baseUrl을 바꾼 뒤 python3 scripts/set-base-url.py https://새주소 를 실행하면 HTML(canonical·OG·JSON-LD)·sitemap.xml·robots.txt의 주소가 한 번에 바뀝니다. 실제 접수는 js/config.js의 FORM_ENDPOINT에 폼 엔드포인트를 넣으면 켜집니다."
 }
